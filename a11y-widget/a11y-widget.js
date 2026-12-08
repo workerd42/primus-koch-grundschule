@@ -15,6 +15,8 @@
  *                              (Vorgabe: Unterordner fonts/ neben dieser Datei)
  *   data-features="text,lh,ls,sat,contrast,motion,font,speech"
  *   data-storage-key="a11y"    Schlüssel im localStorage
+ *   data-focus="false"         sichtbaren Fokusring nicht erzwingen
+ *   data-pad="true"            unten Platz lassen für die Schaltfläche
  *
  * Es werden keine Daten übertragen. Die Auswahl liegt ausschließlich im
  * localStorage des Besuchers.
@@ -240,11 +242,39 @@
   }
 
   /* ====================================================================== */
+  /* Stylesheets einbauen                                                   */
+  /* ====================================================================== */
+
+  /* Über CSSOM statt über ein <style>-Element: Eine strenge
+     Content-Security-Policy (style-src 'self') blockiert eingebettete
+     <style>-Blöcke und style-Attribute, nicht aber per CSSOM erzeugte
+     Regeln. Nur so funktioniert das Plugin auch auf Seiten mit CSP. */
+  function installSheet(target, css) {
+    try {
+      if (typeof CSSStyleSheet !== 'undefined' &&
+          'replaceSync' in CSSStyleSheet.prototype &&
+          'adoptedStyleSheets' in target) {
+        var sheet = new CSSStyleSheet();
+        sheet.replaceSync(css);
+        target.adoptedStyleSheets = target.adoptedStyleSheets.concat([sheet]);
+        return 'cssom';
+      }
+    } catch (e) { /* Rückfall unten */ }
+
+    var el = document.createElement('style');
+    el.textContent = css;
+    var parent = (target === document) ? (document.head || document.documentElement) : target;
+    parent.appendChild(el);
+    return 'style-element';
+  }
+
+  /* ====================================================================== */
   /* Oberfläche (Shadow DOM, damit Seiten-CSS nichts kaputt macht)          */
   /* ====================================================================== */
 
-  var PANEL_CSS =
+  function panelCss() { return '' +
     ':host{all:initial}' +
+    '.wrap{--accent:' + CFG.accent + '}' +
     '*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
     '.fab{position:fixed;z-index:2147483646;width:3.5rem;height:3.5rem;border-radius:999px;' +
       'background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;' +
@@ -294,6 +324,7 @@
     'button:focus-visible,.close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}' +
     '.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;' +
       'clip:rect(0,0,0,0);white-space:nowrap;border:0}';
+  }
 
   var ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' +
     '<path d="M12 2a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 2zm9 5.2-6.1 1v4.1l2.2 8.1a1.1 1.1 0 0 1-2.1.6L13 14.4h-2l-2 6.6a1.1 1.1 0 0 1-2.1-.6l2.2-8.1V8.2L3 7.2a1 1 0 0 1 .3-2l5.8.9a17 17 0 0 0 5.8 0l5.8-.9a1 1 0 0 1 .3 2z"/></svg>';
@@ -382,13 +413,10 @@
     shadow = host.attachShadow ? host.attachShadow({ mode: 'open' }) : null;
     var mount = shadow || host;
 
-    var style = document.createElement('style');
-    style.textContent = PANEL_CSS;
-    mount.appendChild(style);
+    installSheet(mount, panelCss());
 
     wrap = document.createElement('div');
-    wrap.className = 'pos-' + CFG.position;
-    wrap.style.setProperty('--accent', CFG.accent);
+    wrap.className = 'wrap pos-' + CFG.position;
     mount.appendChild(wrap);
 
     fab = document.createElement('button');
@@ -547,13 +575,10 @@
 
   load();
   apply();                          /* so früh wie möglich, damit nichts springt */
-  root.setAttribute('data-a11y-focus', '');
+  if (attr('focus', 'true') !== 'false') root.setAttribute('data-a11y-focus', '');
   if (attr('pad', 'false') === 'true') root.setAttribute('data-a11y-pad', '');
 
-  var pageStyle = document.createElement('style');
-  pageStyle.id = 'a11y-widget-page-style';
-  pageStyle.textContent = pageCss();
-  (document.head || root).appendChild(pageStyle);
+  var sheetMode = installSheet(document, pageCss());
 
   function init() {
     build();
@@ -566,8 +591,9 @@
 
   /* Kleine öffentliche Schnittstelle */
   window.A11yWidget = {
-    version: '1.0.0',
+    version: '1.1.0',
     config: CFG,
+    sheetMode: sheetMode,
     get: function (k) { return k ? state[k] : JSON.parse(JSON.stringify(state)); },
     set: set,
     toggle: toggle,

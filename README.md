@@ -17,9 +17,9 @@ assets/
   css/skiplink.css      Sprungmarke zum Inhalt
   fonts/*.woff2         Inter & Nunito, lokal gehostet
   favicon.svg
-a11y-widget/            Barrierefreiheits-Bedienfeld als eigenständiges
-                        Plugin – auch außerhalb dieses Projekts nutzbar,
-                        siehe a11y-widget/README.md
+a11y-widget/            Barrierefreiheits-Bedienfeld. Mitgelieferte Kopie
+                        des eigenständigen Plugins, siehe
+                        a11y-widget/VENDORED.md
 briefe/                 Elternbriefe als PDF (siehe briefe/README.md)
 src/input.css           Quelldatei für den Tailwind-Build
 tailwind.config.js      Farben und Schriften der Schule

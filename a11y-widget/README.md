@@ -54,6 +54,7 @@ Alles über Attribute am `<script>`-Tag:
 | `data-font-path` | `fonts/` neben dem Skript | Ordner mit `opendyslexic-400.woff2` und `-700.woff2` |
 | `data-storage-key` | `a11y-widget` | Schlüssel im `localStorage` |
 | `data-pad` | `false` | `true` fügt unten 5 rem Platz an, damit die Schaltfläche nichts verdeckt |
+| `data-focus` | `true` | `false`, wenn die Seite einen eigenen Fokusstil behalten soll |
 
 ### Wichtig: `data-target` richtig setzen
 
@@ -85,6 +86,12 @@ Das Bedienfeld selbst ist davon nie betroffen: Es hängt außerhalb von
   Es gibt keine Netzwerkaufrufe außer der Schriftdatei, die lokal liegt.
   Damit ist das Plugin ohne Einwilligung einsetzbar: Es speichert
   ausschließlich eine vom Besucher selbst getroffene Einstellung.
+- **Verträgt strenge Content-Security-Policy.** Alle Styles kommen über
+  das CSSOM (`CSSStyleSheet.replaceSync` und `adoptedStyleSheets`), nicht
+  über `<style>`-Blöcke oder `style`-Attribute. Damit funktioniert das
+  Plugin auch unter `style-src 'self'` ohne `'unsafe-inline'` – getestet.
+  Ältere Browser ohne `adoptedStyleSheets` fallen auf ein `<style>`-Element
+  zurück; `A11yWidget.sheetMode` sagt, welcher Weg aktiv ist.
 - **Kein Flackern.** Gespeicherte Einstellungen werden angewandt, sobald das
   Skript läuft, nicht erst beim Aufbau des Bedienfelds.
 - **Respektiert das Betriebssystem.** `prefers-reduced-motion` wirkt auch
@@ -119,11 +126,22 @@ brauchen. Es ersetzt keinen Screenreader und keine Prüfung.
 ## Browser
 
 Automatisiert geprüft in Chromium (158) auf 15 Geräte-Profilen von
-320 px bis 2560 px. Firefox und WebKit stehen noch aus.
+320 px bis 2560 px, zusätzlich gegen eine absichtlich feindliche
+Wirtsseite, gegen drei CSP-Stufen und mit gesperrtem `localStorage`.
+Firefox und WebKit stehen noch aus.
 Die Vorlesefunktion braucht
 `speechSynthesis`; fehlt sie, wird der Punkt deaktiviert angezeigt statt
 zu scheitern. Ohne Shadow-DOM-Unterstützung fällt das Bedienfeld auf
 normales DOM zurück.
+
+## Nebenwirkungen auf die Wirtsseite
+
+Zwei Regeln wirken bewusst immer, nicht erst nach einer Auswahl:
+
+- `prefers-reduced-motion` des Betriebssystems schaltet Animationen ab.
+  Das entspricht WCAG 2.3.3 und sollte so sein.
+- Ein sichtbarer Fokusring wird erzwungen. Abschaltbar mit
+  `data-focus="false"`, falls die Seite einen eigenen guten Fokusstil hat.
 
 ## Lizenz
 
