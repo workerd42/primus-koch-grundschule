@@ -118,7 +118,9 @@ brauchen. Es ersetzt keinen Screenreader und keine Prüfung.
 
 ## Browser
 
-Getestet in Chromium, Firefox und WebKit. Die Vorlesefunktion braucht
+Automatisiert geprüft in Chromium (158) auf 15 Geräte-Profilen von
+320 px bis 2560 px. Firefox und WebKit stehen noch aus.
+Die Vorlesefunktion braucht
 `speechSynthesis`; fehlt sie, wird der Punkt deaktiviert angezeigt statt
 zu scheitern. Ohne Shadow-DOM-Unterstützung fällt das Bedienfeld auf
 normales DOM zurück.
