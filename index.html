@@ -82,7 +82,6 @@
                 <!-- Desktop Navigation -->
                 <nav id="desktop-nav" class="hidden lg:flex items-center gap-1">
                     <a href="#willkommen" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-school-greenDark bg-school-greenSoft">Start</a>
-                    <a href="#eltern-service" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Eltern-Service</a>
                     <a href="#aktuelles" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Schulleben & Aktuelles</a>
                     <a href="#termine" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Termine</a>
                     <a href="#edoop" class="px-3.5 py-2 rounded-xl text-sm font-bold text-school-blue bg-sky-50 hover:bg-sky-100 transition">Eltern-Portal</a>
@@ -98,10 +97,9 @@
             <!-- Ausklappbares Mobile-Menü -->
             <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 py-3 space-y-1.5 shadow-lg">
                 <a href="#willkommen" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-school-greenSoft text-school-greenDark">Startseite</a>
-                <a href="#eltern-service" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Eltern-Service & Prikobriefe</a>
                 <a href="#aktuelles" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Schulleben & Wettbewerbe</a>
                 <a href="#termine" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Terminkalender</a>
-                <a href="#edoop" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">edoop Eltern-Portal</a>
+                <a href="#edoop" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Eltern-Portal</a>
                 <a href="#kontakt" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Kontakt &amp; Sekretariat</a>
             </div>
         </header>
@@ -114,7 +112,7 @@
                     <!-- Linke Spalte: Begrüßung & Rektor-Zitat -->
                     <div class="lg:col-span-7 space-y-5">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-school-green/25 shadow-sm">
-                            <span class="w-2.5 h-2.5 rounded-full bg-school-green animate-pulse"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-school-green"></span>
                             <span class="text-xs sm:text-sm font-bold text-school-greenDark">Schuljahr 2026/27 · Aktuelle Infos für Eltern & Kinder</span>
                         </div>
 
@@ -141,12 +139,8 @@
                         <div class="flex flex-wrap gap-3 pt-1">
                             <button onclick="openModal('modal-prikobrief')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-school-green hover:bg-school-greenDark text-white font-bold text-sm sm:text-base shadow-md shadow-school-green/20 transition cursor-pointer">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                <span>Aktuelle Prikobriefe</span>
+                                <span>Prikobriefe ansehen</span>
                             </button>
-                            <a href="https://eltern.edoop.de/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-stone-50 text-slate-800 border-2 border-school-blue/30 font-bold text-sm sm:text-base transition">
-                                <svg class="w-5 h-5 text-school-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                                <span>Zum edoop Eltern-Portal</span>
-                            </a>
                         </div>
                     </div>
 
@@ -199,7 +193,6 @@
                             </div>
                             <div class="pt-3.5 px-1 flex items-center justify-between text-xs sm:text-sm">
                                 <span class="font-bold text-slate-800">Lernen am Hohenpeißenberg</span>
-                                <span class="text-school-greenDark font-semibold">100 % mobilfreundlich</span>
                             </div>
                         </div>
                     </div>
@@ -208,83 +201,8 @@
             </div>
         </section>
 
-        <!-- ELTERN-SCHNELLZUGRIFF (4 GROSSE TOUCH-KACHELN FÜR MORGENS AUF DEM SMARTPHONE) -->
-        <section id="eltern-service" class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
-            <div id="quick-tiles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                
-                <!-- Kachel 1: Prikobriefe -->
-                <button onclick="openModal('modal-prikobrief')" class="text-left bg-white hover:bg-school-greenSoft/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group cursor-pointer flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-11 h-11 rounded-xl bg-school-greenSoft text-school-green flex items-center justify-center group-hover:scale-110 transition">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Neu 2026/27</span>
-                        </div>
-                        <h2 class="font-display font-extrabold text-lg text-slate-900">Prikobriefe</h2>
-                        <p class="text-sm text-slate-600 mt-1">Alle Elternbriefe direkt als PDF ansehen & herunterladen.</p>
-                    </div>
-                    <span class="inline-flex items-center gap-1 text-xs font-bold text-school-greenDark mt-4">
-                        Briefe öffnen <span aria-hidden="true">→</span>
-                    </span>
-                </button>
-
-                <!-- Kachel 2: edoop Eltern-Portal -->
-                <a href="https://eltern.edoop.de/" target="_blank" rel="noopener" class="text-left bg-white hover:bg-sky-50/60 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-11 h-11 rounded-xl bg-sky-100 text-school-blue flex items-center justify-center group-hover:scale-110 transition">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-school-blue">Eltern-Portal</span>
-                        </div>
-                        <h2 class="font-display font-extrabold text-lg text-slate-900">Krankmeldung &amp; Nachrichten</h2>
-                        <p class="text-sm text-slate-600 mt-1">Krankmeldungen, Befreiungen und Mitteilungen laufen über edoop.</p>
-                    </div>
-                    <span class="inline-flex items-center gap-1 text-xs font-bold text-school-blue mt-4">
-                        edoop öffnen <span aria-hidden="true">↗</span>
-                    </span>
-                </a>
-
-                <!-- Kachel 3: Terminkalender -->
-                <a href="#termine" class="text-left bg-white hover:bg-sky-50/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center group-hover:scale-110 transition">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">Übersicht</span>
-                        </div>
-                        <h2 class="font-display font-extrabold text-lg text-slate-900">Terminkalender</h2>
-                        <p class="text-sm text-slate-600 mt-1">Elternsprechabend, Ferien & Schulfeste auf einen Blick.</p>
-                    </div>
-                    <span class="inline-flex items-center gap-1 text-xs font-bold text-sky-700 mt-4">
-                        Zu den Terminen <span aria-hidden="true">↓</span>
-                    </span>
-                </a>
-
-                <!-- Kachel 4: Kontakt & Sekretariat -->
-                <a href="#kontakt" class="text-left bg-white hover:bg-emerald-50/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center group-hover:scale-110 transition">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Direktwahl</span>
-                        </div>
-                        <h2 class="font-display font-extrabold text-lg text-slate-900">Kontakt & Büro</h2>
-                        <p class="text-sm text-slate-600 mt-1">Telefon, E-Mail & Sprechzeiten unseres Sekretariats.</p>
-                    </div>
-                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 mt-4">
-                        Kontaktdaten <span aria-hidden="true">↓</span>
-                    </span>
-                </a>
-
-            </div>
-        </section>
-
         <!-- ELTERNKOMMUNIKATION ÜBER EDOOP -->
-        <section id="edoop" class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 sm:mt-16">
+        <section id="edoop" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16">
             <div class="rounded-3xl bg-gradient-to-br from-school-blue to-blue-800 text-white p-6 sm:p-9 shadow-lg">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
 
@@ -363,8 +281,8 @@
                         </p>
                         <div class="pt-5 mt-4 border-t border-stone-100 flex items-center justify-between">
                             <span class="text-xs text-slate-400 font-medium">Aktuelles Schuljahr</span>
-                            <button onclick="openModal('modal-prikobrief')" class="text-sm font-bold text-school-greenDark hover:underline cursor-pointer">
-                                PDF öffnen →
+                            <button onclick="openArticleModal('Prikobriefe im Schuljahr 2026/27', 'Elterninfo', 'Der 1. Elternbrief für das Schuljahr 2026/27 steht ab sofort zum Download bereit – inklusive aller wichtigen Infos zum Schulstart, Unterrichtszeiten und Ansprechpartnern. Sie finden alle Elternbriefe gesammelt über die Schaltfläche „Prikobriefe ansehen" am Seitenanfang.')" class="text-sm font-bold text-school-greenDark hover:underline cursor-pointer">
+                                Weiterlesen →
                             </button>
                         </div>
                     </div>
@@ -495,10 +413,10 @@
                             </div>
 
                             <div class="mt-6 pt-4 border-t border-school-green/15">
-                                <p class="text-xs text-slate-600 mb-2">Krankmeldungen und Befreiungen bitte über das Eltern-Portal:</p>
-                                <a href="https://eltern.edoop.de/" target="_blank" rel="noopener" class="block text-center w-full py-3 px-4 rounded-xl bg-school-blue hover:bg-blue-800 text-white font-bold text-sm shadow transition">
-                                    edoop Eltern-Portal öffnen ↗
-                                </a>
+                                <p class="text-sm text-slate-600">
+                                    Krankmeldungen, Befreiungen und Mitteilungen laufen über das
+                                    <a href="#edoop" class="font-bold text-school-blue hover:underline">Eltern-Portal edoop</a>.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -513,7 +431,7 @@
                 <div class="text-center sm:text-left">
                     <p class="font-display font-extrabold text-white text-base">Primus-Koch-Grundschule Hohenpeißenberg</p>
                     <p class="text-xs text-amber-400 font-bold tracking-wide mt-0.5">WIR.ARBEITEN.ZUSAMMEN.</p>
-                    <p class="text-xs text-slate-400 mt-2">© 2026 Grundschule Hohenpeißenberg · DSGVO-konform & ohne externe Tracker</p>
+                    <p class="text-xs text-slate-400 mt-2">© 2026 Primus-Koch-Grundschule Hohenpeißenberg</p>
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-medium">
@@ -540,7 +458,7 @@
                     <span class="w-10 h-10 rounded-xl bg-school-greenSoft text-school-green flex items-center justify-center font-bold">📄</span>
                     <div>
                         <h3 class="font-display font-black text-xl text-slate-900">Aktuelle Prikobriefe</h3>
-                        <p class="text-xs text-slate-500">Schuljahr 2026/27 · Direktansicht für Eltern</p>
+                        <p class="text-xs text-slate-500">Elternbriefe im Schuljahr 2026/27</p>
                     </div>
                 </div>
                 <button onclick="closeModal('modal-prikobrief')" class="p-2 rounded-xl hover:bg-stone-100 text-slate-500 cursor-pointer">✕</button>
