@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primus-Koch-Grundschule Hohenpeißenberg – WIR.ARBEITEN.ZUSAMMEN.</title>
+    <!-- Tailwind CSS über CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Nunito & Inter für warme, freundliche & extrem gut lesbare Typografie -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        school: {
+                            green: '#6B9E23',
+                            greenLight: '#82BC2E',
+                            greenSoft: '#F2F8E9',
+                            greenDark: '#4E7516',
+                            gold: '#F59E0B',
+                            goldSoft: '#FEF6E6',
+                            blue: '#1E56A0',
+                            warmBg: '#FAFBF7',
+                            ink: '#1F2937'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sanfte Übergänge für den Smartphone-Vorschau-Simulator */
+        #preview-wrapper {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mobile-frame {
+            max-width: 410px !important;
+            margin: 1.5rem auto !important;
+            border: 12px solid #1f2937;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
+            overflow-x: hidden;
+            background-color: #FAFBF7;
+        }
+        /* Custom Scrollbar für saubere Modals */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-200 text-school-ink antialiased selection:bg-school-green selection:text-white">
+
+    <!-- PRÄSENTATIONS-LEISTE FÜR DAS GESPRÄCH MIT REKTOR SCHMID -->
+    <div class="sticky top-0 z-50 bg-slate-900 text-white px-4 py-2.5 shadow-md border-b border-slate-700">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-school-green text-white">
+                    Konzept-Vorschau
+                </span>
+                <span class="text-xs sm:text-sm text-slate-200 font-medium hidden sm:inline">
+                    Relaunch-Entwurf: Primus-Koch-Grundschule Hohenpeißenberg
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Umschalter Desktop / Smartphone -->
+                <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700" role="group">
+                    <button id="btn-view-desktop" onclick="setPreviewMode('desktop')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-school-green text-white transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span>Desktop</span>
+                    </button>
+                    <button id="btn-view-mobile" onclick="setPreviewMode('mobile')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        <span>Smartphone</span>
+                    </button>
+                </div>
+
+                <!-- Live-Demo Button für Sekretariat -->
+                <button onclick="openModal('modal-admin')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+                    <span>Sekretariat-Demo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HAUPT-CONTAINER (Passt sich bei Klick auf Smartphone-Vorschau an) -->
+    <div id="preview-wrapper" class="w-full min-h-screen bg-school-warmBg shadow-sm">
+
+        <!-- TOP INFO-ZEILE (Kontakt & Motto) -->
+        <div class="bg-school-green text-white text-xs sm:text-sm py-2 px-4">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-display font-extrabold tracking-wide">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-300"></span>
+                    <span>WIR.ARBEITEN.ZUSAMMEN.</span>
+                </div>
+                <div class="flex items-center gap-4 text-white/95">
+                    <a href="tel:+498805234" class="hover:underline flex items-center gap-1 font-medium">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <span>Sekretariat: 08805 / 234</span>
+                    </a>
+                    <span class="hidden md:inline text-white/60">|</span>
+                    <span class="hidden md:inline">Schulstraße · 82383 Hohenpeißenberg</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- HEADER & NAVIGATION -->
+        <header class="bg-white/95 backdrop-blur border-b border-stone-200/80 sticky top-0 z-30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+                <!-- Marken-Logo (Modernisierte Vektor-Hommage an das Original-Schullogo) -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 140 130" class="w-full h-full" aria-label="Logo Primus-Koch-Grundschule Hohenpeißenberg">
+                            <!-- Bunte Kinderfiguren im Halbkreis über dem Berg -->
+                            <g stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Kind 1 (Links, Orange) -->
+                                <circle cx="24" cy="48" r="5.5" fill="#F97316"/>
+                                <path d="M16 64 Q24 54 32 64 L29 74 L19 74 Z" fill="#F97316"/>
+                                <!-- Kind 2 (Links-Mitte, Rot) -->
+                                <circle cx="43" cy="31" r="5.5" fill="#EF4444"/>
+                                <path d="M35 47 Q43 37 51 47 L48 57 L38 57 Z" fill="#EF4444"/>
+                                <!-- Kind 3 (Mitte, Gelb/Gold) -->
+                                <circle cx="70" cy="24" r="6" fill="#F59E0B"/>
+                                <path d="M61 41 Q70 30 79 41 L76 52 L64 52 Z" fill="#F59E0B"/>
+                                <!-- Kind 4 (Rechts-Mitte, Blau) -->
+                                <circle cx="97" cy="31" r="5.5" fill="#2563EB"/>
+                                <path d="M89 47 Q97 37 105 47 L102 57 L92 57 Z" fill="#2563EB"/>
+                                <!-- Kind 5 (Rechts, Lila) -->
+                                <circle cx="116" cy="48" r="5.5" fill="#8B5CF6"/>
+                                <path d="M108 64 Q116 54 124 64 L121 74 L111 74 Z" fill="#8B5CF6"/>
+                            </g>
+                            <!-- Grüner Hohenpeißenberg-Hügel -->
+                            <path d="M16 98 C24 58, 116 58, 124 98 Z" fill="#7CB32E"/>
+                            <path d="M30 98 C45 72, 95 72, 110 98 Z" fill="#6B9E23"/>
+                            <!-- Stilisierte weiße Wallfahrtskirche / Kapelle auf dem Gipfel -->
+                            <rect x="63" y="69" width="14" height="24" rx="1.5" fill="#FFFFFF"/>
+                            <polygon points="61,69 70,57 79,69" fill="#FFFFFF"/>
+                            <rect x="68" y="51" width="4" height="7" fill="#FFFFFF"/>
+                            <circle cx="70" cy="64" r="2" fill="#6B9E23"/>
+                            <rect x="67.5" y="82" width="5" height="11" rx="2.5" fill="#6B9E23"/>
+                            <!-- Grünes Fundamentband -->
+                            <rect x="14" y="96" width="112" height="7" rx="3.5" fill="#4E7516"/>
+                            <!-- Motto-Bogen unten -->
+                            <text x="70" y="117" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="10.2" fill="#F59E0B" letter-spacing="0.4">WIR.ARBEITEN.ZUSAMMEN.</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-school-blue">Primus-Koch-Grundschule</span>
+                        <span class="block font-display font-black text-lg sm:text-xl text-school-greenDark leading-tight">Hohenpeißenberg</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav id="desktop-nav" class="hidden lg:flex items-center gap-1">
+                    <a href="#willkommen" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-school-greenDark bg-school-greenSoft">Start</a>
+                    <a href="#eltern-service" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Eltern-Service</a>
+                    <a href="#aktuelles" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Schulleben & Aktuelles</a>
+                    <a href="#termine" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Termine</a>
+                    <a href="#kontakt" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Kontakt</a>
+                </nav>
+
+                <!-- Mobile Menü-Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-800 transition" aria-label="Menü öffnen">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+
+            <!-- Ausklappbares Mobile-Menü -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 py-3 space-y-1.5 shadow-lg">
+                <a href="#willkommen" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-school-greenSoft text-school-greenDark">Startseite</a>
+                <a href="#eltern-service" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Eltern-Service & Prikobriefe</a>
+                <a href="#aktuelles" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Schulleben & Wettbewerbe</a>
+                <a href="#termine" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Terminkalender</a>
+                <a href="#kontakt" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Kontakt & Sekretariat</a>
+            </div>
+        </header>
+
+        <!-- HERO-BEREICH: HERZLICH WILLKOMMEN -->
+        <section id="willkommen" class="relative overflow-hidden bg-gradient-to-br from-school-greenSoft via-white to-school-goldSoft/60 border-b border-stone-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+                <div id="hero-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    
+                    <!-- Linke Spalte: Begrüßung & Rektor-Zitat -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-school-green/25 shadow-sm">
+                            <span class="w-2.5 h-2.5 rounded-full bg-school-green animate-pulse"></span>
+                            <span class="text-xs sm:text-sm font-bold text-school-greenDark">Schuljahr 2026/27 · Aktuelle Infos für Eltern & Kinder</span>
+                        </div>
+
+                        <h1 class="font-display font-black text-3xl sm:text-4xl lg:text-[2.65rem] text-slate-900 leading-[1.15]">
+                            Herzlich willkommen an der <span class="text-school-green">Primus-Koch-Grundschule</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+                            Unsere Homepage soll Ihnen einen lebendigen Einblick in unsere Schule, unser pädagogisches Verständnis und unsere gemeinsame Arbeit mit den Kindern geben. Wir freuen uns, dass Sie sich für unsere Schule interessieren!
+                        </p>
+
+                        <!-- Persönliche Grußkarte von Rektor Stefan Schmid -->
+                        <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-school-green text-white font-display font-black text-lg flex items-center justify-center flex-shrink-0 shadow-inner">
+                                SS
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-600 italic">„Schön, dass Sie vorbeischauen – gemeinsam begleiten wir unsere Kinder auf ihrem Lernweg.“</p>
+                                <p class="text-sm font-bold text-slate-900 mt-1">Herzliche Grüße · Stefan Schmid, Rektor</p>
+                            </div>
+                        </div>
+
+                        <!-- Primäre Handlungsbuttons -->
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button onclick="openModal('modal-prikobrief')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-school-green hover:bg-school-greenDark text-white font-bold text-sm sm:text-base shadow-md shadow-school-green/20 transition cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                <span>Aktuelle Prikobriefe</span>
+                            </button>
+                            <button onclick="openModal('modal-sick')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-stone-50 text-slate-800 border-2 border-stone-200 font-bold text-sm sm:text-base transition cursor-pointer">
+                                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Kind krankmelden</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rechte Spalte: Freundliche Illustration Schulgebäude & Hohenpeißenberg -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg border border-stone-200/80">
+                            <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-sky-100 via-sky-50 to-school-greenSoft relative">
+                                <svg viewBox="0 0 420 270" class="w-full h-auto block" role="img" aria-label="Illustration Schulhaus am Hohenpeißenberg">
+                                    <!-- Sonne & Wolken -->
+                                    <circle cx="355" cy="48" r="24" fill="#FBBF24" opacity="0.9"/>
+                                    <circle cx="355" cy="48" r="32" fill="#FBBF24" opacity="0.25"/>
+                                    <g fill="#FFFFFF" opacity="0.85">
+                                        <circle cx="85" cy="46" r="14"/>
+                                        <circle cx="102" cy="42" r="18"/>
+                                        <circle cx="120" cy="47" r="13"/>
+                                    </g>
+                                    <!-- Alpenpanorama & Hohenpeißenberg-Silhouetten im Hintergrund -->
+                                    <path d="M0 175 L70 115 L145 165 L235 92 L325 155 L420 110 L420 270 L0 270 Z" fill="#BCE08A"/>
+                                    <path d="M0 195 C110 135, 290 135, 420 190 L420 270 L0 270 Z" fill="#82BC2E"/>
+                                    <!-- Kleine Wallfahrtskirche oben auf dem Hügel -->
+                                    <rect x="229" y="75" width="12" height="19" fill="#FFFFFF" rx="1"/>
+                                    <polygon points="227,75 235,64 243,75" fill="#DC2626"/>
+                                    <!-- Schulgebäude (Warmes Sonnengelb & rotes Ziegeldach wie im Originalbild) -->
+                                    <rect x="65" y="148" width="230" height="78" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                                    <!-- Rotes Satteldach -->
+                                    <polygon points="55,150 180,108 305,150" fill="#DC2626"/>
+                                    <polygon points="62,150 180,113 298,150" fill="#EF4444"/>
+                                    <!-- Schul-Eingang & Fensterreihen -->
+                                    <rect x="166" y="184" width="28" height="42" rx="3" fill="#6B9E23"/>
+                                    <!-- Fenster oben -->
+                                    <g fill="#38BDF8" stroke="#FFFFFF" stroke-width="2">
+                                        <rect x="85" y="158" width="22" height="18" rx="2"/>
+                                        <rect x="122" y="158" width="22" height="18" rx="2"/>
+                                        <rect x="169" y="158" width="22" height="18" rx="2"/>
+                                        <rect x="216" y="158" width="22" height="18" rx="2"/>
+                                        <rect x="253" y="158" width="22" height="18" rx="2"/>
+                                        <!-- Fenster unten -->
+                                        <rect x="85" y="188" width="22" height="18" rx="2"/>
+                                        <rect x="122" y="188" width="22" height="18" rx="2"/>
+                                        <rect x="216" y="188" width="22" height="18" rx="2"/>
+                                        <rect x="253" y="188" width="22" height="18" rx="2"/>
+                                    </g>
+                                    <!-- Bäume rechts & links -->
+                                    <rect x="336" y="195" width="8" height="32" fill="#78350F"/>
+                                    <circle cx="340" cy="182" r="22" fill="#4E7516"/>
+                                    <circle cx="328" cy="190" r="15" fill="#6B9E23"/>
+                                    <!-- Schulhof-Wiese vorne -->
+                                    <path d="M0 225 Q210 215 420 225 L420 270 L0 270 Z" fill="#6B9E23"/>
+                                </svg>
+                            </div>
+                            <div class="pt-3.5 px-1 flex items-center justify-between text-xs sm:text-sm">
+                                <span class="font-bold text-slate-800">Lernen am Hohenpeißenberg</span>
+                                <span class="text-school-greenDark font-semibold">100 % mobilfreundlich</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ELTERN-SCHNELLZUGRIFF (4 GROSSE TOUCH-KACHELN FÜR MORGENS AUF DEM SMARTPHONE) -->
+        <section id="eltern-service" class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
+            <div id="quick-tiles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- Kachel 1: Prikobriefe -->
+                <button onclick="openModal('modal-prikobrief')" class="text-left bg-white hover:bg-school-greenSoft/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-school-greenSoft text-school-green flex items-center justify-center group-hover:scale-110 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Neu 2026/27</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-lg text-slate-900">Prikobriefe</h2>
+                        <p class="text-sm text-slate-600 mt-1">Alle Elternbriefe direkt als PDF ansehen & herunterladen.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-school-greenDark mt-4">
+                        Briefe öffnen <span aria-hidden="true">→</span>
+                    </span>
+                </button>
+
+                <!-- Kachel 2: Kind krankmelden -->
+                <button onclick="openModal('modal-sick')" class="text-left bg-white hover:bg-amber-50/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:scale-110 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 text-slate-600">Bis 07:45 Uhr</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-lg text-slate-900">Kind krankmelden</h2>
+                        <p class="text-sm text-slate-600 mt-1">Schnell & unkompliziert morgens ans Sekretariat melden.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 mt-4">
+                        Meldung starten <span aria-hidden="true">→</span>
+                    </span>
+                </button>
+
+                <!-- Kachel 3: Terminkalender -->
+                <a href="#termine" class="text-left bg-white hover:bg-sky-50/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center group-hover:scale-110 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">Übersicht</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-lg text-slate-900">Terminkalender</h2>
+                        <p class="text-sm text-slate-600 mt-1">Elternsprechabend, Ferien & Schulfeste auf einen Blick.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-sky-700 mt-4">
+                        Zu den Terminen <span aria-hidden="true">↓</span>
+                    </span>
+                </a>
+
+                <!-- Kachel 4: Kontakt & Sekretariat -->
+                <a href="#kontakt" class="text-left bg-white hover:bg-emerald-50/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center group-hover:scale-110 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Direktwahl</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-lg text-slate-900">Kontakt & Büro</h2>
+                        <p class="text-sm text-slate-600 mt-1">Telefon, E-Mail & Sprechzeiten unseres Sekretariats.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 mt-4">
+                        Kontaktdaten <span aria-hidden="true">↓</span>
+                    </span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- AKTUELLES AUS DEM SCHULLEBEN & WETTBEWERBE -->
+        <section id="aktuelles" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-school-green">Neuigkeiten & Einblicke</span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 mt-1">Aktuelles aus unserem Schulleben</h2>
+                </div>
+                <button onclick="openModal('modal-admin')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-school-greenSoft hover:bg-school-green text-school-greenDark hover:text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Beitrag hinzufügen (Sekretariat-Test)</span>
+                </button>
+            </div>
+
+            <!-- Karten-Raster (wird per Sekretariat-Demo live erweitert!) -->
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Karte 1: Prikobriefe -->
+                <article class="bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="h-36 bg-gradient-to-r from-school-green to-school-greenLight p-6 flex flex-col justify-between text-white">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-bold">Elterninfo</span>
+                        <h3 class="font-display font-extrabold text-xl leading-snug">Prikobriefe im Schuljahr 2026/27</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Der 1. Elternbrief für das Schuljahr 2026/27 steht ab sofort zum Download bereit – inklusive aller wichtigen Infos zum Schulstart, Unterrichtszeiten und Ansprechpartnern.
+                        </p>
+                        <div class="pt-5 mt-4 border-t border-stone-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-400 font-medium">Aktuelles Schuljahr</span>
+                            <button onclick="openModal('modal-prikobrief')" class="text-sm font-bold text-school-greenDark hover:underline cursor-pointer">
+                                PDF öffnen →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Karte 2: Känguru der Mathematik -->
+                <article class="bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="h-36 bg-gradient-to-r from-amber-500 to-orange-400 p-6 flex flex-col justify-between text-white">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-bold">Wettbewerbe</span>
+                        <h3 class="font-display font-extrabold text-xl leading-snug">Känguru der Mathematik</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Mit großer Begeisterung nahmen 68 Kinder unserer 3. und 4. Klassen am Känguru-Wettbewerb teil und meisterten knifflige Knobel- und Logikaufgaben.
+                        </p>
+                        <div class="pt-5 mt-4 border-t border-stone-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-400 font-medium">3. & 4. Jahrgangsstufe</span>
+                            <button onclick="openArticleModal('Känguru der Mathematik', 'Wettbewerbe', 'Auch in diesem Jahr war die Freude am Knobeln riesig: 68 Schülerinnen und Schüler der 3. und 4. Klassen der Primus-Koch-Grundschule Hohenpeißenberg stellten sich den spannenden Aufgaben des deutschlandweiten Känguru-Wettbewerbs. Neben Urkunden und kleinen Knobelspielen für alle Teilnehmenden gab es wieder tolle Sonderpreise für die weitesten Känguru-Sprünge!')" class="text-sm font-bold text-amber-700 hover:underline cursor-pointer">
+                                Weiterlesen →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Karte 3: Sportfest & Fußball -->
+                <article class="bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="h-36 bg-gradient-to-r from-sky-600 to-blue-500 p-6 flex flex-col justify-between text-white">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-bold">Sport & Gemeinschaft</span>
+                        <h3 class="font-display font-extrabold text-xl leading-snug">Sportfest & Grundschul-Fußball</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Ob beim jährlichen Schulsportfest oder beim Grundschulwettbewerb Fußball: Teamgeist, Fairplay und Freude an der Bewegung stehen bei uns im Mittelpunkt.
+                        </p>
+                        <div class="pt-5 mt-4 border-t border-stone-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-400 font-medium">Alle Klassen</span>
+                            <button onclick="openArticleModal('Sportfest & Grundschulwettbewerb Fußball', 'Sport & Gemeinschaft', 'Ganz unter unserem Schulmotto WIR.ARBEITEN.ZUSAMMEN. zeigten unsere Schülerinnen und Schüler beim Sportfest und beim Grundschulwettbewerb Fußball vollen Einsatz. Dank der tatkräftigen Unterstützung vieler Eltern und Lehrkräfte wurde der Tag zu einem rundum gelungenen Gemeinschaftserlebnis für alle Klassen.')" class="text-sm font-bold text-sky-700 hover:underline cursor-pointer">
+                                Weiterlesen →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- TERMINKALENDER & KONTAKT-BEREICH -->
+        <section id="termine" class="bg-white border-t border-b border-stone-200/80 py-14 sm:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div id="bottom-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Linke Seite (7 Spalten): Übersichtlicher Terminkalender -->
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold uppercase tracking-wider text-school-green">Planung für Eltern</span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 mt-1 mb-6">Nächste Termine</h2>
+
+                        <div id="events-list" class="space-y-3">
+                            <!-- Termin 1 -->
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-school-warmBg border border-stone-200/80">
+                                <div class="w-14 h-14 rounded-2xl bg-school-green text-white flex flex-col items-center justify-center flex-shrink-0">
+                                    <span class="text-[11px] font-bold uppercase">Nov</span>
+                                    <span class="font-display font-black text-xl leading-none">20</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Elternsprechabend (alle Klassen)</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600">Persönliche Gespräche nach vorheriger Terminvereinbarung</p>
+                                </div>
+                                <span class="hidden sm:inline-block px-3 py-1 rounded-full text-xs font-semibold bg-school-greenSoft text-school-greenDark">Eltern</span>
+                            </div>
+
+                            <!-- Termin 2 -->
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-school-warmBg border border-stone-200/80">
+                                <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex flex-col items-center justify-center flex-shrink-0">
+                                    <span class="text-[11px] font-bold uppercase">Dez</span>
+                                    <span class="font-display font-black text-xl leading-none">18</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Gemeinsames Adventssingen</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600">Besinnlicher Jahresabschluss in der Aula</p>
+                                </div>
+                                <span class="hidden sm:inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Schulleben</span>
+                            </div>
+
+                            <!-- Termin 3 -->
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-school-warmBg border border-stone-200/80">
+                                <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex flex-col items-center justify-center flex-shrink-0">
+                                    <span class="text-[11px] font-bold uppercase">Dez</span>
+                                    <span class="font-display font-black text-xl leading-none">24</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Beginn der Weihnachtsferien</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600">Unterrichtsfrei bis einschließlich 06. Januar</p>
+                                </div>
+                                <span class="hidden sm:inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">Ferien</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rechte Seite (5 Spalten): Kontakt & Sekretariat -->
+                    <div id="kontakt" class="lg:col-span-5">
+                        <div class="bg-school-greenSoft rounded-3xl p-6 sm:p-8 border border-school-green/20 h-full flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-school-greenDark">Wir sind für Sie da</span>
+                                <h2 class="font-display font-black text-2xl text-slate-900 mt-1 mb-4">Kontakt & Sekretariat</h2>
+                                
+                                <div class="space-y-4 text-sm text-slate-700">
+                                    <div>
+                                        <p class="font-bold text-slate-900">Primus-Koch-Grundschule Hohenpeißenberg</p>
+                                        <p>Rektor: Stefan Schmid</p>
+                                        <p>82383 Hohenpeißenberg</p>
+                                    </div>
+
+                                    <div class="pt-2 border-t border-school-green/15 space-y-2">
+                                        <p class="flex items-center gap-2.5">
+                                            <span class="w-8 h-8 rounded-lg bg-white text-school-green flex items-center justify-center shadow-xs">📞</span>
+                                            <a href="tel:+498805234" class="font-bold text-slate-900 hover:text-school-green">08805 / 234</a>
+                                        </p>
+                                        <p class="flex items-center gap-2.5">
+                                            <span class="w-8 h-8 rounded-lg bg-white text-school-green flex items-center justify-center shadow-xs">✉️</span>
+                                            <a href="mailto:sekretariat@gs-hohenpeissenberg.de" class="font-medium text-slate-800 hover:underline">sekretariat@gs-hohenpeissenberg.de</a>
+                                        </p>
+                                        <p class="flex items-start gap-2.5">
+                                            <span class="w-8 h-8 rounded-lg bg-white text-school-green flex items-center justify-center shadow-xs flex-shrink-0">🕒</span>
+                                            <span><strong>Bürozeiten Sekretariat:</strong><br>Mo – Fr: 07:30 – 11:30 Uhr</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-school-green/15">
+                                <button onclick="openModal('modal-sick')" class="w-full py-3 px-4 rounded-xl bg-school-green hover:bg-school-greenDark text-white font-bold text-sm shadow transition cursor-pointer">
+                                    Online-Krankmeldung absenden
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SAUBERER, DSGVO-KONFORMER FOOTER -->
+        <footer class="bg-slate-900 text-slate-300 py-10 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-center sm:text-left">
+                    <p class="font-display font-extrabold text-white text-base">Primus-Koch-Grundschule Hohenpeißenberg</p>
+                    <p class="text-xs text-amber-400 font-bold tracking-wide mt-0.5">WIR.ARBEITEN.ZUSAMMEN.</p>
+                    <p class="text-xs text-slate-400 mt-2">© 2026 Grundschule Hohenpeißenberg · DSGVO-konform & ohne externe Tracker</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-medium">
+                    <button onclick="openArticleModal('Impressum', 'Rechtliche Angaben', 'Primus-Koch-Grundschule Hohenpeißenberg · Vertreten durch Rektor Stefan Schmid · Sachaufwandsträger: Gemeinde Hohenpeißenberg.')" class="hover:text-white transition cursor-pointer">Impressum</button>
+                    <span class="text-slate-600">|</span>
+                    <button onclick="openArticleModal('Datenschutzerklärung (DSGVO)', 'Datenschutz & Sicherheit', 'Diese Website wird vollständig auf lokalen Servern in Deutschland betrieben. Es werden keine externen Google Fonts nachgeladen, keine Werbe-Cookies gesetzt und keine Besucherdaten an Dritte weitergegeben.')" class="hover:text-white transition cursor-pointer">Datenschutzerklärung</button>
+                    <span class="text-slate-600">|</span>
+                    <button onclick="openArticleModal('Barrierefreiheit', 'Zugänglichkeit für alle Eltern', 'Hohe Kontraste, skalierbare Schriften, klare Tastatursteuerung und große Touch-Flächen sorgen dafür, dass alle Eltern und Erziehungsberechtigten die Informationen auf jedem Endgerät problemlos abrufen können.')" class="hover:text-white transition cursor-pointer">Barrierefreiheit</button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS FÜR INTERAKTIVE DEMONSTRATION BEIM REKTOR                      -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. MODAL: PRIKOBRIEFE (ELTERNBRIEFE) -->
+    <div id="modal-prikobrief" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-xl bg-school-greenSoft text-school-green flex items-center justify-center font-bold">📄</span>
+                    <div>
+                        <h3 class="font-display font-black text-xl text-slate-900">Aktuelle Prikobriefe</h3>
+                        <p class="text-xs text-slate-500">Schuljahr 2026/27 · Direktansicht für Eltern</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-prikobrief')" class="p-2 rounded-xl hover:bg-stone-100 text-slate-500 cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-3 my-5">
+                <div class="p-4 rounded-2xl bg-school-greenSoft/70 border border-school-green/25 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-school-green text-white mb-1">Aktuell</span>
+                        <p class="font-bold text-slate-900 text-sm">1. Elternbrief – Schuljahr 2026/27</p>
+                        <p class="text-xs text-slate-600">PDF-Dokument · 240 KB · Barrierearm aufbereitet</p>
+                    </div>
+                    <button onclick="showToast('Vorschau: 1. Elternbrief-2026-27.pdf wird geöffnet.')" class="px-3.5 py-2 rounded-xl bg-school-green hover:bg-school-greenDark text-white text-xs font-bold transition cursor-pointer">
+                        Öffnen
+                    </button>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">Ferienordnung & bewegliche Ferientage</p>
+                        <p class="text-xs text-slate-500">Übersicht für das gesamte Schuljahr</p>
+                    </div>
+                    <button onclick="showToast('Ferienübersicht 2026/27 wurde geladen.')" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-slate-700 text-xs font-bold transition cursor-pointer">
+                        Ansehen
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="closeModal('modal-prikobrief')" class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-800 font-bold text-sm transition cursor-pointer">
+                Schließen
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. MODAL: DIGITALE KRANKMELDUNG -->
+    <div id="modal-sick" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="font-display font-black text-xl text-slate-900">Kind krankmelden</h3>
+                    <p class="text-xs text-slate-500">Geht direkt & DSGVO-konform ans Sekretariat</p>
+                </div>
+                <button onclick="closeModal('modal-sick')" class="p-2 rounded-xl hover:bg-stone-100 text-slate-500 cursor-pointer">✕</button>
+            </div>
+
+            <form onsubmit="submitSickForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Name des Kindes *</label>
+                    <input type="text" required placeholder="z. B. Max Mustermann" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-school-green">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Klasse *</label>
+                        <select class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-school-green">
+                            <option>Klasse 1/2 a</option>
+                            <option>Klasse 1/2 b</option>
+                            <option>Klasse 3</option>
+                            <option>Klasse 4</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Voraussichtlich bis</label>
+                        <input type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-school-green">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kurzer Hinweis (optional)</label>
+                    <input type="text" placeholder="z. B. Erkältung, Arzttermin" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-school-green">
+                </div>
+                <div class="pt-2 flex gap-2">
+                    <button type="button" onclick="closeModal('modal-sick')" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm cursor-pointer">Abbrechen</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-school-green hover:bg-school-greenDark text-white font-bold text-sm shadow cursor-pointer">Meldung absenden</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. MODAL: SEKRETARIAT-LIVE-DEMO (EINFACHE PFLEGE ZEIGEN) -->
+    <div id="modal-admin" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-amber-300">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">Sekretariat-Ansicht</span>
+                    <h3 class="font-display font-black text-lg text-slate-900">Neuen Eintrag veröffentlichen</h3>
+                </div>
+                <button onclick="closeModal('modal-admin')" class="p-2 rounded-xl hover:bg-stone-100 text-slate-500 cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 mb-4">
+                So einfach pflegt das Sekretariat künftig neue Infos: Titel eingeben, Text schreiben, speichern – fertig. Kein HTML, keine Formatierungsfehler.
+            </p>
+
+            <form onsubmit="addDemoNews(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kategorie</label>
+                    <select id="admin-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                        <option value="Prikobrief / Elterninfo">Prikobrief / Elterninfo</option>
+                        <option value="Schulleben">Schulleben</option>
+                        <option value="Wettbewerbe">Wettbewerbe</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Überschrift *</label>
+                    <input id="admin-title" type="text" required value="2. Elternbrief: Infos zur Wintersportwoche" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kurztext *</label>
+                    <textarea id="admin-text" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">Alle Informationen zur kommenden Wintersportwoche sowie die Packliste finden Sie ab sofort hier im Elternbereich.</textarea>
+                </div>
+                <div class="pt-2 flex gap-2">
+                    <button type="button" onclick="closeModal('modal-admin')" class="flex-1 py-2.5 rounded-xl bg-stone-100 text-slate-700 font-bold text-sm cursor-pointer">Abbrechen</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow cursor-pointer">Sofort auf Startseite zeigen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. MODAL: ARTIKEL-LESEANSICHT -->
+    <div id="modal-article" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
+            <span id="article-badge" class="inline-block px-3 py-1 rounded-full bg-school-greenSoft text-school-greenDark text-xs font-bold mb-2">Kategorie</span>
+            <h3 id="article-title" class="font-display font-black text-2xl text-slate-900 mb-3">Titel</h3>
+            <p id="article-body" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">Inhalt</p>
+            <button onclick="closeModal('modal-article')" class="w-full py-2.5 rounded-xl bg-school-green text-white font-bold text-sm cursor-pointer">Zurück zur Übersicht</button>
+        </div>
+    </div>
+
+    <!-- TOAST BENACHRICHTIGUNG (Statt alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+        <span class="w-2.5 h-2.5 rounded-full bg-school-green flex-shrink-0"></span>
+        <span id="toast-msg">Aktion ausgeführt</span>
+    </div>
+
+    <script>
+        // 1. Desktop / Smartphone Vorschau-Umschalter für das Gespräch beim Rektor
+        function setPreviewMode(mode) {
+            const wrapper = document.getElementById('preview-wrapper');
+            const btnDesktop = document.getElementById('btn-view-desktop');
+            const btnMobile = document.getElementById('btn-view-mobile');
+            const heroGrid = document.getElementById('hero-grid');
+            const tilesGrid = document.getElementById('quick-tiles-grid');
+            const newsGrid = document.getElementById('news-grid');
+            const bottomGrid = document.getElementById('bottom-grid');
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+
+            if (mode === 'mobile') {
+                wrapper.classList.add('mobile-frame');
+                btnMobile.classList.add('bg-school-green', 'text-white');
+                btnMobile.classList.remove('text-slate-300');
+                btnDesktop.classList.remove('bg-school-green', 'text-white');
+                btnDesktop.classList.add('text-slate-300');
+
+                // Erzwinge einspaltige mobile Darstellung auch auf einem Laptop-Bildschirm
+                heroGrid.classList.remove('lg:grid-cols-12');
+                tilesGrid.classList.remove('sm:grid-cols-2', 'lg:grid-cols-4');
+                newsGrid.classList.remove('md:grid-cols-3');
+                bottomGrid.classList.remove('lg:grid-cols-12');
+                desktopNav.classList.add('hidden');
+                desktopNav.classList.remove('lg:flex');
+                mobileBtn.classList.remove('lg:hidden');
+
+                showToast('Smartphone-Ansicht aktiv: So sehen Eltern die Seite morgens auf dem Handy.');
+            } else {
+                wrapper.classList.remove('mobile-frame');
+                btnDesktop.classList.add('bg-school-green', 'text-white');
+                btnDesktop.classList.remove('text-slate-300');
+                btnMobile.classList.remove('bg-school-green', 'text-white');
+                btnMobile.classList.add('text-slate-300');
+
+                heroGrid.classList.add('lg:grid-cols-12');
+                tilesGrid.classList.add('sm:grid-cols-2', 'lg:grid-cols-4');
+                newsGrid.classList.add('md:grid-cols-3');
+                bottomGrid.classList.add('lg:grid-cols-12');
+                desktopNav.classList.add('lg:flex');
+                mobileBtn.classList.add('lg:hidden');
+            }
+        }
+
+        // 2. Mobile Navigation umschalten
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 3. Modals steuern
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // 4. Artikel-Leseansicht füllen
+        function openArticleModal(title, badge, body) {
+            document.getElementById('article-title').textContent = title;
+            document.getElementById('article-badge').textContent = badge;
+            document.getElementById('article-body').textContent = body;
+            openModal('modal-article');
+        }
+
+        // 5. Krankmeldung absenden (Demo)
+        function submitSickForm(e) {
+            e.preventDefault();
+            closeModal('modal-sick');
+            showToast('Krankmeldung erfolgreich ans Sekretariat übermittelt!');
+        }
+
+        // 6. Live-Demo: Sekretariat fügt einen neuen Beitrag hinzu
+        function addDemoNews(e) {
+            e.preventDefault();
+            const cat = document.getElementById('admin-cat').value;
+            const title = document.getElementById('admin-title').value;
+            const text = document.getElementById('admin-text').value;
+            const grid = document.getElementById('news-grid');
+
+            const card = document.createElement('article');
+            card.className = 'bg-white rounded-3xl overflow-hidden border-2 border-school-green shadow-md transition flex flex-col';
+            card.innerHTML = `
+                <div class="h-36 bg-gradient-to-r from-school-greenDark to-school-green p-6 flex flex-col justify-between text-white">
+                    <span class="self-start px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">Neu veröffentlicht · ${escapeHtml(cat)}</span>
+                    <h3 class="font-display font-extrabold text-xl leading-snug">${escapeHtml(title)}</h3>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(text)}</p>
+                    <div class="pt-5 mt-4 border-t border-stone-100 flex items-center justify-between">
+                        <span class="text-xs text-school-greenDark font-bold">Gerade eben eingestellt</span>
+                        <span class="text-xs text-slate-400">Sekretariat</span>
+                    </div>
+                </div>
+            `;
+            grid.prepend(card);
+            closeModal('modal-admin');
+            document.getElementById('aktuelles').scrollIntoView({ behavior: 'smooth' });
+            showToast('Neuer Beitrag wurde live auf der Startseite veröffentlicht!');
+        }
+
+        // 7. Sanfte Toast-Benachrichtigung
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3800);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
