@@ -14,7 +14,9 @@ index.html              Die komplette Seite (eine Datei)
 assets/
   css/style.css         Kompiliertes Tailwind-CSS (wird erzeugt, s. u.)
   css/fonts.css         @font-face-Definitionen für die lokalen Schriften
-  fonts/*.woff2         Inter & Nunito, lokal gehostet
+  css/a11y.css          Barrierefreiheit: Fokus, Sprungmarke, Einstellungen
+  js/a11y.js            Logik des Barrierefreiheits-Bedienfelds
+  fonts/*.woff2         Inter, Nunito & OpenDyslexic, lokal gehostet
   favicon.svg
 briefe/                 Elternbriefe als PDF (siehe briefe/README.md)
 src/input.css           Quelldatei für den Tailwind-Build
@@ -32,6 +34,43 @@ es geht kein einziger externer Request hinaus.
 
 Die E-Mail-Adresse des Sekretariats steht nach Vorgabe der Schulleitung
 **bewusst nicht als `mailto:`-Link** auf der Seite (Spam-Schutz).
+
+## Barrierefreiheit
+
+Maßgeblich ist die BITV 2.0. Geprüft mit axe-core (WCAG 2.1 A + AA und
+Best Practices): **0 Verstöße** – im Normalzustand, bei geöffnetem
+Bedienfeld und im Modus mit hohem Kontrast und vergrößerter Schrift.
+
+Die Seite selbst ist barrierefrei aufgebaut, nicht erst durch das
+Bedienfeld: Sprungmarke zum Inhalt, Landmarken (`header`, `nav`, `main`,
+`footer`), sichtbarer Tastaturfokus, beschriftete Bedienelemente,
+Dialoge mit `role="dialog"`, Fokusführung, Escape und Fokus-Rückgabe.
+
+Über die Schaltfläche unten rechts kann der Besucher anpassen:
+
+| Einstellung | Stufen |
+|---|---|
+| Textgröße | Normal / Groß / Größer / Maximal (bis 140 %) |
+| Zeilenhöhe | Normal / Weit / Sehr weit (bis 2,1) |
+| Zeichenabstand | Normal / Weit / Sehr weit (bis 0,14 em) |
+| Farbintensität | Normal / Gedämpft / Graustufen |
+| Hoher Kontrast | Schwarz-Weiß-Gelb |
+| Bewegung reduzieren | schaltet Animationen und Übergänge ab |
+| Dyslexie-Schrift | OpenDyslexic |
+| Seite vorlesen | Sprachausgabe des Browsers, Deutsch |
+
+Die Auswahl liegt im `localStorage` des Besuchers, wird nicht übertragen
+und ist über „Alles zurücksetzen" wieder löschbar. `prefers-reduced-motion`
+des Betriebssystems wird auch ohne Auswahl respektiert.
+
+Wichtig: Das Bedienfeld ist eine Komfortfunktion, kein Ersatz für
+Barrierefreiheit und kein Ersatz für einen Screenreader. Die Konformität
+entsteht durch das Markup darunter.
+
+Farbkontraste: Das helle Schulgrün `#6B9E23` erreicht mit weißer Schrift
+nur 3,2:1 und ist daher überall dort, wo Text darauf steht, durch
+`greenDark` `#4E7516` (5,4:1) ersetzt. Es bleibt als Akzentfarbe für
+große Überschriften erhalten, wo 3:1 genügt.
 
 ## Entwicklung
 
@@ -57,9 +96,13 @@ python3 -m http.server 8777
 
 ## Offene Punkte
 
-- **Impressum und Datenschutzerklärung sind Platzhalter.** Die endgültigen
-  Texte sind nach den Vorgaben des Datenschutzbeauftragten für Schulen in
-  Bayern zu erstellen und vor der Veröffentlichung abzustimmen.
+- **Impressum, Datenschutzerklärung und Erklärung zur Barrierefreiheit
+  sind Platzhalter.** Die endgültigen Texte sind nach den Vorgaben des
+  Datenschutzbeauftragten für Schulen in Bayern zu erstellen und vor der
+  Veröffentlichung abzustimmen. Die Erklärung zur Barrierefreiheit nach
+  § 12 BITV 2.0 braucht zusätzlich Stand der Prüfung, Angabe nicht
+  barrierefreier Inhalte, eine Melde-Möglichkeit und den Hinweis auf die
+  Schlichtungsstelle.
 - **E-Mail-Adresse prüfen:** Auf der Seite steht derzeit
   `sekretariat [at] grundschule-hohenpeissenberg.de`. Die tatsächliche
   Adresse ist zu bestätigen.

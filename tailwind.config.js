@@ -13,6 +13,7 @@ module.exports = {
           greenLight: '#82BC2E',
           greenSoft:  '#F2F8E9',
           greenDark:  '#4E7516',
+          greenDarker:'#3C5A11',
           gold:       '#F59E0B',
           goldSoft:   '#FEF6E6',
           blue:       '#1E56A0',

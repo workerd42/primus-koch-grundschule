@@ -50,3 +50,20 @@
   font-display: swap;
   src: url(../fonts/nunito-900.woff2) format('woff2');
 }
+
+/* OpenDyslexic – Schrift für die Barrierefreiheits-Einstellung "Dyslexie-Schrift" */
+/* Abbie Gonzalez, SIL Open Font License 1.1 – siehe OpenDyslexic-LICENSE.txt */
+@font-face {
+  font-family: 'OpenDyslexic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/opendyslexic-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/opendyslexic-700.woff2) format('woff2');
+}
