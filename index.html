@@ -3,103 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6B9E23">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <title>Primus-Koch-Grundschule Hohenpeißenberg – WIR.ARBEITEN.ZUSAMMEN.</title>
-    <!-- Tailwind CSS über CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Nunito & Inter für warme, freundliche & extrem gut lesbare Typografie -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Nunito', 'sans-serif'],
-                    },
-                    colors: {
-                        school: {
-                            green: '#6B9E23',
-                            greenLight: '#82BC2E',
-                            greenSoft: '#F2F8E9',
-                            greenDark: '#4E7516',
-                            gold: '#F59E0B',
-                            goldSoft: '#FEF6E6',
-                            blue: '#1E56A0',
-                            warmBg: '#FAFBF7',
-                            ink: '#1F2937'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Sanfte Übergänge für den Smartphone-Vorschau-Simulator */
-        #preview-wrapper {
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .mobile-frame {
-            max-width: 410px !important;
-            margin: 1.5rem auto !important;
-            border: 12px solid #1f2937;
-            border-radius: 2.5rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
-            overflow-x: hidden;
-            background-color: #FAFBF7;
-        }
-        /* Custom Scrollbar für saubere Modals */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-    </style>
+    <meta name="description" content="Primus-Koch-Grundschule Hohenpeißenberg – Informationen zu Schulleben, Terminen, Elternbriefen und Kontakt. Elternkommunikation läuft über edoop.">
+    <!-- Eigene Stylesheets, vollständig lokal gehostet (DSGVO) -->
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-slate-200 text-school-ink antialiased selection:bg-school-green selection:text-white">
+<body class="bg-school-warmBg text-school-ink antialiased selection:bg-school-green selection:text-white">
 
-    <!-- PRÄSENTATIONS-LEISTE FÜR DAS GESPRÄCH MIT REKTOR SCHMID -->
-    <div class="sticky top-0 z-50 bg-slate-900 text-white px-4 py-2.5 shadow-md border-b border-slate-700">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-school-green text-white">
-                    Konzept-Vorschau
-                </span>
-                <span class="text-xs sm:text-sm text-slate-200 font-medium hidden sm:inline">
-                    Relaunch-Entwurf: Primus-Koch-Grundschule Hohenpeißenberg
-                </span>
-            </div>
-
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Umschalter Desktop / Smartphone -->
-                <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700" role="group">
-                    <button id="btn-view-desktop" onclick="setPreviewMode('desktop')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-school-green text-white transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        <span>Desktop</span>
-                    </button>
-                    <button id="btn-view-mobile" onclick="setPreviewMode('mobile')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                        <span>Smartphone</span>
-                    </button>
-                </div>
-
-                <!-- Live-Demo Button für Sekretariat -->
-                <button onclick="openModal('modal-admin')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
-                    <span>Sekretariat-Demo</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- HAUPT-CONTAINER (Passt sich bei Klick auf Smartphone-Vorschau an) -->
-    <div id="preview-wrapper" class="w-full min-h-screen bg-school-warmBg shadow-sm">
+    <div class="w-full min-h-screen bg-school-warmBg">
 
         <!-- TOP INFO-ZEILE (Kontakt & Motto) -->
         <div class="bg-school-green text-white text-xs sm:text-sm py-2 px-4">
@@ -171,6 +85,7 @@
                     <a href="#eltern-service" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Eltern-Service</a>
                     <a href="#aktuelles" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Schulleben & Aktuelles</a>
                     <a href="#termine" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Termine</a>
+                    <a href="#edoop" class="px-3.5 py-2 rounded-xl text-sm font-bold text-school-blue bg-sky-50 hover:bg-sky-100 transition">Eltern-Portal</a>
                     <a href="#kontakt" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100 transition">Kontakt</a>
                 </nav>
 
@@ -186,7 +101,8 @@
                 <a href="#eltern-service" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Eltern-Service & Prikobriefe</a>
                 <a href="#aktuelles" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Schulleben & Wettbewerbe</a>
                 <a href="#termine" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Terminkalender</a>
-                <a href="#kontakt" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Kontakt & Sekretariat</a>
+                <a href="#edoop" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">edoop Eltern-Portal</a>
+                <a href="#kontakt" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-stone-100">Kontakt &amp; Sekretariat</a>
             </div>
         </header>
 
@@ -227,10 +143,10 @@
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                 <span>Aktuelle Prikobriefe</span>
                             </button>
-                            <button onclick="openModal('modal-sick')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-stone-50 text-slate-800 border-2 border-stone-200 font-bold text-sm sm:text-base transition cursor-pointer">
-                                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                <span>Kind krankmelden</span>
-                            </button>
+                            <a href="https://eltern.edoop.de/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-stone-50 text-slate-800 border-2 border-school-blue/30 font-bold text-sm sm:text-base transition">
+                                <svg class="w-5 h-5 text-school-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                <span>Zum edoop Eltern-Portal</span>
+                            </a>
                         </div>
                     </div>
 
@@ -313,22 +229,22 @@
                     </span>
                 </button>
 
-                <!-- Kachel 2: Kind krankmelden -->
-                <button onclick="openModal('modal-sick')" class="text-left bg-white hover:bg-amber-50/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group cursor-pointer flex flex-col justify-between">
+                <!-- Kachel 2: edoop Eltern-Portal -->
+                <a href="https://eltern.edoop.de/" target="_blank" rel="noopener" class="text-left bg-white hover:bg-sky-50/60 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:scale-110 transition">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            <div class="w-11 h-11 rounded-xl bg-sky-100 text-school-blue flex items-center justify-center group-hover:scale-110 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 text-slate-600">Bis 07:45 Uhr</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-school-blue">Eltern-Portal</span>
                         </div>
-                        <h2 class="font-display font-extrabold text-lg text-slate-900">Kind krankmelden</h2>
-                        <p class="text-sm text-slate-600 mt-1">Schnell & unkompliziert morgens ans Sekretariat melden.</p>
+                        <h2 class="font-display font-extrabold text-lg text-slate-900">Krankmeldung &amp; Nachrichten</h2>
+                        <p class="text-sm text-slate-600 mt-1">Krankmeldungen, Befreiungen und Mitteilungen laufen über edoop.</p>
                     </div>
-                    <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 mt-4">
-                        Meldung starten <span aria-hidden="true">→</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-school-blue mt-4">
+                        edoop öffnen <span aria-hidden="true">↗</span>
                     </span>
-                </button>
+                </a>
 
                 <!-- Kachel 3: Terminkalender -->
                 <a href="#termine" class="text-left bg-white hover:bg-sky-50/50 rounded-2xl p-5 shadow-md hover:shadow-lg border border-stone-200/90 transition group flex flex-col justify-between">
@@ -367,6 +283,62 @@
             </div>
         </section>
 
+        <!-- ELTERNKOMMUNIKATION ÜBER EDOOP -->
+        <section id="edoop" class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 sm:mt-16">
+            <div class="rounded-3xl bg-gradient-to-br from-school-blue to-blue-800 text-white p-6 sm:p-9 shadow-lg">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+                    <div class="lg:col-span-7">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide mb-3">Eltern-Portal</span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl leading-tight">Die Kommunikation mit der Schule läuft über edoop</h2>
+                        <p class="text-sm sm:text-base text-blue-50 mt-3 leading-relaxed">
+                            Diese Internetseite informiert Sie über unsere Schule. Für den direkten Austausch mit dem Sekretariat und den Lehrkräften nutzen wir die Eltern-Plattform <strong>edoop</strong>. Die Zugangsdaten erhalten Sie von der Schule.
+                        </p>
+
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5 text-sm">
+                            <li class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5">
+                                <span aria-hidden="true">✓</span><span>Krankmeldungen</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5">
+                                <span aria-hidden="true">✓</span><span>Befreiungen &amp; Anträge</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5">
+                                <span aria-hidden="true">✓</span><span>Planung der Elternabende</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5">
+                                <span aria-hidden="true">✓</span><span>Info bei Unterrichtsausfall</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 text-slate-800 shadow-md">
+                            <p class="font-display font-extrabold text-lg text-slate-900">Zugang für Eltern</p>
+                            <p class="text-sm text-slate-600 mt-1.5">Im Browser oder über die kostenlose edoop-Eltern-App.</p>
+
+                            <a href="https://eltern.edoop.de/" target="_blank" rel="noopener" class="mt-4 flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-school-blue hover:bg-blue-800 text-white font-bold text-sm shadow transition">
+                                <span>edoop im Browser öffnen</span><span aria-hidden="true">↗</span>
+                            </a>
+
+                            <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                                <a href="https://apps.apple.com/de/app/eltern-edoop-de/id6800373300" target="_blank" rel="noopener" class="text-center py-2.5 px-3 rounded-xl border border-stone-300 hover:bg-stone-50 text-xs font-bold text-slate-700 transition">
+                                    App für iPhone
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=eu.indibit.edoopEltern" target="_blank" rel="noopener" class="text-center py-2.5 px-3 rounded-xl border border-stone-300 hover:bg-stone-50 text-xs font-bold text-slate-700 transition">
+                                    App für Android
+                                </a>
+                            </div>
+
+                            <p class="text-xs text-slate-500 mt-3.5 leading-relaxed">
+                                Noch keinen Zugang? Das Sekretariat hilft Ihnen gerne weiter – telefonisch unter 08805 / 234.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
         <!-- AKTUELLES AUS DEM SCHULLEBEN & WETTBEWERBE -->
         <section id="aktuelles" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
             <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -374,13 +346,9 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-school-green">Neuigkeiten & Einblicke</span>
                     <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 mt-1">Aktuelles aus unserem Schulleben</h2>
                 </div>
-                <button onclick="openModal('modal-admin')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-school-greenSoft hover:bg-school-green text-school-greenDark hover:text-white text-xs sm:text-sm font-bold transition cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                    <span>Beitrag hinzufügen (Sekretariat-Test)</span>
-                </button>
             </div>
 
-            <!-- Karten-Raster (wird per Sekretariat-Demo live erweitert!) -->
+            <!-- Karten-Raster -->
             <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
                 <!-- Karte 1: Prikobriefe -->
@@ -516,7 +484,7 @@
                                         </p>
                                         <p class="flex items-center gap-2.5">
                                             <span class="w-8 h-8 rounded-lg bg-white text-school-green flex items-center justify-center shadow-xs">✉️</span>
-                                            <a href="mailto:sekretariat@gs-hohenpeissenberg.de" class="font-medium text-slate-800 hover:underline">sekretariat@gs-hohenpeissenberg.de</a>
+                                            <span class="font-medium text-slate-800">sekretariat<span aria-hidden="true"> [at] </span>grundschule-hohenpeissenberg.de</span>
                                         </p>
                                         <p class="flex items-start gap-2.5">
                                             <span class="w-8 h-8 rounded-lg bg-white text-school-green flex items-center justify-center shadow-xs flex-shrink-0">🕒</span>
@@ -527,9 +495,10 @@
                             </div>
 
                             <div class="mt-6 pt-4 border-t border-school-green/15">
-                                <button onclick="openModal('modal-sick')" class="w-full py-3 px-4 rounded-xl bg-school-green hover:bg-school-greenDark text-white font-bold text-sm shadow transition cursor-pointer">
-                                    Online-Krankmeldung absenden
-                                </button>
+                                <p class="text-xs text-slate-600 mb-2">Krankmeldungen und Befreiungen bitte über das Eltern-Portal:</p>
+                                <a href="https://eltern.edoop.de/" target="_blank" rel="noopener" class="block text-center w-full py-3 px-4 rounded-xl bg-school-blue hover:bg-blue-800 text-white font-bold text-sm shadow transition">
+                                    edoop Eltern-Portal öffnen ↗
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -548,9 +517,9 @@
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-medium">
-                    <button onclick="openArticleModal('Impressum', 'Rechtliche Angaben', 'Primus-Koch-Grundschule Hohenpeißenberg · Vertreten durch Rektor Stefan Schmid · Sachaufwandsträger: Gemeinde Hohenpeißenberg.')" class="hover:text-white transition cursor-pointer">Impressum</button>
+                    <button onclick="openArticleModal('Impressum', 'Entwurf – noch nicht freigegeben', 'Primus-Koch-Grundschule Hohenpeißenberg · Vertreten durch Rektor Stefan Schmid · Sachaufwandsträger: Gemeinde Hohenpeißenberg. — PLATZHALTER: Der endgültige Text wird gemäß den Vorgaben des Datenschutzbeauftragten für Schulen in Bayern erstellt und vor der Veröffentlichung abgestimmt.')" class="hover:text-white transition cursor-pointer">Impressum</button>
                     <span class="text-slate-600">|</span>
-                    <button onclick="openArticleModal('Datenschutzerklärung (DSGVO)', 'Datenschutz & Sicherheit', 'Diese Website wird vollständig auf lokalen Servern in Deutschland betrieben. Es werden keine externen Google Fonts nachgeladen, keine Werbe-Cookies gesetzt und keine Besucherdaten an Dritte weitergegeben.')" class="hover:text-white transition cursor-pointer">Datenschutzerklärung</button>
+                    <button onclick="openArticleModal('Datenschutzerklärung (DSGVO)', 'Entwurf – noch nicht freigegeben', 'Diese Internetseite lädt keine externen Schriften, Skripte oder Karten nach. Es werden keine Cookies gesetzt, kein Tracking eingesetzt und keine Besucherdaten an Dritte weitergegeben. Alle Dateien werden vom Server der Schule ausgeliefert. — PLATZHALTER: Der endgültige Text wird gemäß den Vorgaben des Datenschutzbeauftragten für Schulen in Bayern erstellt und vor der Veröffentlichung abgestimmt.')" class="hover:text-white transition cursor-pointer">Datenschutzerklärung</button>
                     <span class="text-slate-600">|</span>
                     <button onclick="openArticleModal('Barrierefreiheit', 'Zugänglichkeit für alle Eltern', 'Hohe Kontraste, skalierbare Schriften, klare Tastatursteuerung und große Touch-Flächen sorgen dafür, dass alle Eltern und Erziehungsberechtigten die Informationen auf jedem Endgerät problemlos abrufen können.')" class="hover:text-white transition cursor-pointer">Barrierefreiheit</button>
                 </div>
@@ -560,7 +529,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODALS FÜR INTERAKTIVE DEMONSTRATION BEIM REKTOR                      -->
+    <!-- MODALS (Elternbriefe & Leseansicht)                                   -->
     <!-- ===================================================================== -->
 
     <!-- 1. MODAL: PRIKOBRIEFE (ELTERNBRIEFE) -->
@@ -584,9 +553,9 @@
                         <p class="font-bold text-slate-900 text-sm">1. Elternbrief – Schuljahr 2026/27</p>
                         <p class="text-xs text-slate-600">PDF-Dokument · 240 KB · Barrierearm aufbereitet</p>
                     </div>
-                    <button onclick="showToast('Vorschau: 1. Elternbrief-2026-27.pdf wird geöffnet.')" class="px-3.5 py-2 rounded-xl bg-school-green hover:bg-school-greenDark text-white text-xs font-bold transition cursor-pointer">
+                    <a href="briefe/01-elternbrief-2026-27.pdf" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-school-green hover:bg-school-greenDark text-white text-xs font-bold transition whitespace-nowrap">
                         Öffnen
-                    </button>
+                    </a>
                 </div>
 
                 <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-3">
@@ -594,9 +563,9 @@
                         <p class="font-bold text-slate-800 text-sm">Ferienordnung & bewegliche Ferientage</p>
                         <p class="text-xs text-slate-500">Übersicht für das gesamte Schuljahr</p>
                     </div>
-                    <button onclick="showToast('Ferienübersicht 2026/27 wurde geladen.')" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-slate-700 text-xs font-bold transition cursor-pointer">
+                    <a href="briefe/ferienordnung-2026-27.pdf" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-slate-700 text-xs font-bold transition whitespace-nowrap">
                         Ansehen
-                    </button>
+                    </a>
                 </div>
             </div>
 
@@ -606,89 +575,7 @@
         </div>
     </div>
 
-    <!-- 2. MODAL: DIGITALE KRANKMELDUNG -->
-    <div id="modal-sick" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <h3 class="font-display font-black text-xl text-slate-900">Kind krankmelden</h3>
-                    <p class="text-xs text-slate-500">Geht direkt & DSGVO-konform ans Sekretariat</p>
-                </div>
-                <button onclick="closeModal('modal-sick')" class="p-2 rounded-xl hover:bg-stone-100 text-slate-500 cursor-pointer">✕</button>
-            </div>
-
-            <form onsubmit="submitSickForm(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Name des Kindes *</label>
-                    <input type="text" required placeholder="z. B. Max Mustermann" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-school-green">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Klasse *</label>
-                        <select class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-school-green">
-                            <option>Klasse 1/2 a</option>
-                            <option>Klasse 1/2 b</option>
-                            <option>Klasse 3</option>
-                            <option>Klasse 4</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Voraussichtlich bis</label>
-                        <input type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-school-green">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Kurzer Hinweis (optional)</label>
-                    <input type="text" placeholder="z. B. Erkältung, Arzttermin" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-school-green">
-                </div>
-                <div class="pt-2 flex gap-2">
-                    <button type="button" onclick="closeModal('modal-sick')" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm cursor-pointer">Abbrechen</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-school-green hover:bg-school-greenDark text-white font-bold text-sm shadow cursor-pointer">Meldung absenden</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 3. MODAL: SEKRETARIAT-LIVE-DEMO (EINFACHE PFLEGE ZEIGEN) -->
-    <div id="modal-admin" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-amber-300">
-            <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">Sekretariat-Ansicht</span>
-                    <h3 class="font-display font-black text-lg text-slate-900">Neuen Eintrag veröffentlichen</h3>
-                </div>
-                <button onclick="closeModal('modal-admin')" class="p-2 rounded-xl hover:bg-stone-100 text-slate-500 cursor-pointer">✕</button>
-            </div>
-            <p class="text-xs text-slate-600 mb-4">
-                So einfach pflegt das Sekretariat künftig neue Infos: Titel eingeben, Text schreiben, speichern – fertig. Kein HTML, keine Formatierungsfehler.
-            </p>
-
-            <form onsubmit="addDemoNews(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Kategorie</label>
-                    <select id="admin-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
-                        <option value="Prikobrief / Elterninfo">Prikobrief / Elterninfo</option>
-                        <option value="Schulleben">Schulleben</option>
-                        <option value="Wettbewerbe">Wettbewerbe</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Überschrift *</label>
-                    <input id="admin-title" type="text" required value="2. Elternbrief: Infos zur Wintersportwoche" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Kurztext *</label>
-                    <textarea id="admin-text" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">Alle Informationen zur kommenden Wintersportwoche sowie die Packliste finden Sie ab sofort hier im Elternbereich.</textarea>
-                </div>
-                <div class="pt-2 flex gap-2">
-                    <button type="button" onclick="closeModal('modal-admin')" class="flex-1 py-2.5 rounded-xl bg-stone-100 text-slate-700 font-bold text-sm cursor-pointer">Abbrechen</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow cursor-pointer">Sofort auf Startseite zeigen</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 4. MODAL: ARTIKEL-LESEANSICHT -->
+    <!-- 2. MODAL: ARTIKEL-LESEANSICHT -->
     <div id="modal-article" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
             <span id="article-badge" class="inline-block px-3 py-1 rounded-full bg-school-greenSoft text-school-greenDark text-xs font-bold mb-2">Kategorie</span>
@@ -698,65 +585,14 @@
         </div>
     </div>
 
-    <!-- TOAST BENACHRICHTIGUNG (Statt alert()) -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
-        <span class="w-2.5 h-2.5 rounded-full bg-school-green flex-shrink-0"></span>
-        <span id="toast-msg">Aktion ausgeführt</span>
-    </div>
-
     <script>
-        // 1. Desktop / Smartphone Vorschau-Umschalter für das Gespräch beim Rektor
-        function setPreviewMode(mode) {
-            const wrapper = document.getElementById('preview-wrapper');
-            const btnDesktop = document.getElementById('btn-view-desktop');
-            const btnMobile = document.getElementById('btn-view-mobile');
-            const heroGrid = document.getElementById('hero-grid');
-            const tilesGrid = document.getElementById('quick-tiles-grid');
-            const newsGrid = document.getElementById('news-grid');
-            const bottomGrid = document.getElementById('bottom-grid');
-            const desktopNav = document.getElementById('desktop-nav');
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-
-            if (mode === 'mobile') {
-                wrapper.classList.add('mobile-frame');
-                btnMobile.classList.add('bg-school-green', 'text-white');
-                btnMobile.classList.remove('text-slate-300');
-                btnDesktop.classList.remove('bg-school-green', 'text-white');
-                btnDesktop.classList.add('text-slate-300');
-
-                // Erzwinge einspaltige mobile Darstellung auch auf einem Laptop-Bildschirm
-                heroGrid.classList.remove('lg:grid-cols-12');
-                tilesGrid.classList.remove('sm:grid-cols-2', 'lg:grid-cols-4');
-                newsGrid.classList.remove('md:grid-cols-3');
-                bottomGrid.classList.remove('lg:grid-cols-12');
-                desktopNav.classList.add('hidden');
-                desktopNav.classList.remove('lg:flex');
-                mobileBtn.classList.remove('lg:hidden');
-
-                showToast('Smartphone-Ansicht aktiv: So sehen Eltern die Seite morgens auf dem Handy.');
-            } else {
-                wrapper.classList.remove('mobile-frame');
-                btnDesktop.classList.add('bg-school-green', 'text-white');
-                btnDesktop.classList.remove('text-slate-300');
-                btnMobile.classList.remove('bg-school-green', 'text-white');
-                btnMobile.classList.add('text-slate-300');
-
-                heroGrid.classList.add('lg:grid-cols-12');
-                tilesGrid.classList.add('sm:grid-cols-2', 'lg:grid-cols-4');
-                newsGrid.classList.add('md:grid-cols-3');
-                bottomGrid.classList.add('lg:grid-cols-12');
-                desktopNav.classList.add('lg:flex');
-                mobileBtn.classList.add('lg:hidden');
-            }
-        }
-
-        // 2. Mobile Navigation umschalten
+        // Mobile Navigation umschalten
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
         }
 
-        // 3. Modals steuern
+        // Modals steuern
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
         }
@@ -764,7 +600,7 @@
             document.getElementById(id).classList.add('hidden');
         }
 
-        // 4. Artikel-Leseansicht füllen
+        // Artikel-Leseansicht füllen
         function openArticleModal(title, badge, body) {
             document.getElementById('article-title').textContent = title;
             document.getElementById('article-badge').textContent = badge;
@@ -772,59 +608,7 @@
             openModal('modal-article');
         }
 
-        // 5. Krankmeldung absenden (Demo)
-        function submitSickForm(e) {
-            e.preventDefault();
-            closeModal('modal-sick');
-            showToast('Krankmeldung erfolgreich ans Sekretariat übermittelt!');
-        }
 
-        // 6. Live-Demo: Sekretariat fügt einen neuen Beitrag hinzu
-        function addDemoNews(e) {
-            e.preventDefault();
-            const cat = document.getElementById('admin-cat').value;
-            const title = document.getElementById('admin-title').value;
-            const text = document.getElementById('admin-text').value;
-            const grid = document.getElementById('news-grid');
-
-            const card = document.createElement('article');
-            card.className = 'bg-white rounded-3xl overflow-hidden border-2 border-school-green shadow-md transition flex flex-col';
-            card.innerHTML = `
-                <div class="h-36 bg-gradient-to-r from-school-greenDark to-school-green p-6 flex flex-col justify-between text-white">
-                    <span class="self-start px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">Neu veröffentlicht · ${escapeHtml(cat)}</span>
-                    <h3 class="font-display font-extrabold text-xl leading-snug">${escapeHtml(title)}</h3>
-                </div>
-                <div class="p-6 flex-1 flex flex-col justify-between">
-                    <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(text)}</p>
-                    <div class="pt-5 mt-4 border-t border-stone-100 flex items-center justify-between">
-                        <span class="text-xs text-school-greenDark font-bold">Gerade eben eingestellt</span>
-                        <span class="text-xs text-slate-400">Sekretariat</span>
-                    </div>
-                </div>
-            `;
-            grid.prepend(card);
-            closeModal('modal-admin');
-            document.getElementById('aktuelles').scrollIntoView({ behavior: 'smooth' });
-            showToast('Neuer Beitrag wurde live auf der Startseite veröffentlicht!');
-        }
-
-        // 7. Sanfte Toast-Benachrichtigung
-        let toastTimer;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3800);
-        }
-
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
     </script>
 </body>
 </html>

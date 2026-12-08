@@ -1,0 +1,13 @@
+{
+  "name": "primus-koch-grundschule",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Informationsseite der Primus-Koch-Grundschule Hohenpeissenberg",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o assets/css/style.css --minify",
+    "watch": "tailwindcss -i src/input.css -o assets/css/style.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

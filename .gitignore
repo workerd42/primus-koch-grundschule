@@ -8,3 +8,6 @@
 
 # Logs & temporäre Dateien
 *.log
+
+# Node
+node_modules/
