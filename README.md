@@ -14,10 +14,12 @@ index.html              Die komplette Seite (eine Datei)
 assets/
   css/style.css         Kompiliertes Tailwind-CSS (wird erzeugt, s. u.)
   css/fonts.css         @font-face-Definitionen für die lokalen Schriften
-  css/a11y.css          Barrierefreiheit: Fokus, Sprungmarke, Einstellungen
-  js/a11y.js            Logik des Barrierefreiheits-Bedienfelds
-  fonts/*.woff2         Inter, Nunito & OpenDyslexic, lokal gehostet
+  css/skiplink.css      Sprungmarke zum Inhalt
+  fonts/*.woff2         Inter & Nunito, lokal gehostet
   favicon.svg
+a11y-widget/            Barrierefreiheits-Bedienfeld als eigenständiges
+                        Plugin – auch außerhalb dieses Projekts nutzbar,
+                        siehe a11y-widget/README.md
 briefe/                 Elternbriefe als PDF (siehe briefe/README.md)
 src/input.css           Quelldatei für den Tailwind-Build
 tailwind.config.js      Farben und Schriften der Schule
@@ -46,6 +48,14 @@ Bedienfeld: Sprungmarke zum Inhalt, Landmarken (`header`, `nav`, `main`,
 `footer`), sichtbarer Tastaturfokus, beschriftete Bedienelemente,
 Dialoge mit `role="dialog"`, Fokusführung, Escape und Fokus-Rückgabe.
 
+Das Bedienfeld ist als eigenständiges Plugin ausgelagert
+(`a11y-widget/`) und wird mit einer Zeile eingebunden:
+
+```html
+<script src="a11y-widget/a11y-widget.js"
+        data-target="#page, [role=&quot;dialog&quot;]" defer></script>
+```
+
 Über die Schaltfläche unten rechts kann der Besucher anpassen:
 
 | Einstellung | Stufen |
@@ -66,6 +76,18 @@ des Betriebssystems wird auch ohne Auswahl respektiert.
 Wichtig: Das Bedienfeld ist eine Komfortfunktion, kein Ersatz für
 Barrierefreiheit und kein Ersatz für einen Screenreader. Die Konformität
 entsteht durch das Markup darunter.
+
+### Testumfang
+
+Geprüft auf 15 Geräte-Profilen von 320 px (Galaxy Fold) bis 2560 px,
+Hoch- und Querformat, jeweils auf horizontalen Überlauf, Größe der
+Tippflächen (WCAG 2.5.8), Erreichbarkeit des Bedienfelds und axe-Befunde.
+Ergebnis: durchgängig ohne Befund.
+
+Tippflächen: Alle Schaltflächen und Links erreichen mindestens 24 × 24 px.
+Einzige Ausnahme ist der Verweis auf das Eltern-Portal im Kontaktblock –
+er steht als Inline-Link in einem Satz und fällt damit unter die
+ausdrückliche Ausnahme von WCAG 2.5.8.
 
 Farbkontraste: Das helle Schulgrün `#6B9E23` erreicht mit weißer Schrift
 nur 3,2:1 und ist daher überall dort, wo Text darauf steht, durch

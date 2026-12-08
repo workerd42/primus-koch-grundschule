@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>a11y-widget – Demo</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:#1f2937; background:#fff; }
+  #page { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  header { background:#1E56A0; color:#fff; padding:1.25rem; }
+  header p { margin:.25rem 0 0; opacity:.85; font-size:.9rem; }
+  h1 { margin:0; font-size:1.5rem; }
+  h2 { margin-top:2rem; font-size:1.2rem; }
+  .card { border:1px solid #e5e7eb; border-radius:.75rem; padding:1rem; margin:1rem 0; background:#f9fafb; }
+  .badge { display:inline-block; background:#15803d; color:#fff; padding:.15rem .6rem; border-radius:999px; font-size:.8rem; }
+  a { color:#1E56A0; }
+  code { background:#eef2f7; padding:.1rem .3rem; border-radius:.25rem; font-size:.9em; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>a11y-widget – Demo</h1>
+    <p>Eine beliebige Beispielseite. Das Bedienfeld unten rechts kommt allein aus dem Skript.</p>
+  </header>
+
+  <div id="page">
+    <p>Diese Seite bindet nichts weiter ein als eine einzige Zeile:</p>
+    <div class="card"><code>&lt;script src="a11y-widget.js" data-target="#page" defer&gt;&lt;/script&gt;</code></div>
+
+    <h2>Wozu das gut ist</h2>
+    <p>Besucher können Textgröße, Zeilenhöhe, Zeichenabstand und Farbintensität selbst einstellen.
+       Dazu kommen hoher Kontrast, reduzierte Bewegung, eine Schrift für Menschen mit
+       Lese-Rechtschreib-Schwäche und eine Vorlesefunktion.</p>
+
+    <h2>Beispielinhalte zum Ausprobieren</h2>
+    <p><span class="badge">Hinweis</span> Schalten Sie den hohen Kontrast ein und beobachten Sie,
+       wie farbige Flächen zu Umrandungen werden.</p>
+    <ul>
+      <li>Ein Listeneintrag mit einem <a href="#">Link</a> darin.</li>
+      <li>Ein weiterer Eintrag, damit die Zeilenhöhe sichtbar wirkt.</li>
+      <li>Und noch einer für den Zeichenabstand.</li>
+    </ul>
+
+    <h2>Steuerung über die Konsole</h2>
+    <div class="card">
+      <code>A11yWidget.set('text', '2')</code><br>
+      <code>A11yWidget.toggle('contrast')</code><br>
+      <code>A11yWidget.reset()</code>
+    </div>
+  </div>
+
+  <script src="a11y-widget.js" data-target="#page" defer></script>
+</body>
+</html>
